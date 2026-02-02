@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ATL E-SPORTS | Live Scoreboard</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.scoreWrap{
+    margin-top:120px;
+    text-align:center;
+}
+
+/* SCORE CARDS */
+.scoreGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    margin:40px auto;
+    max-width:800px;
+}
+
+.scoreCard{
+    padding:40px 20px;
+    border-radius:20px;
+    border:3px solid #ff9d00;
+    background:#1a1a1a;
+    transition:.3s;
+}
+
+.scoreCard:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #ff9d00;
+}
+
+.number{
+    font-size:50px;
+    color:#ff9d00;
+    margin-top:10px;
+}
+
+/* BUTTON GROUP */
+.btnGroup{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.btn{
+    padding:12px 22px;
+    border:2px solid #ff9d00;
+    background:none;
+    color:#ff9d00;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#ff9d00;
+    color:black;
+    transform:scale(1.05);
+}
+
+.btn:active{
+    transform:scale(0.9);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="logoText">ATL E-SPORTS</div>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="guild.html">Guild</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="scoreboard.html">Scoreboard</a></li>
+    </ul>
+</nav>
+
+
+<section class="scoreWrap">
+
+    <h1 class="title">🏆 LIVE SCOREBOARD</h1>
+
+    <div class="scoreGrid">
+
+        <div class="scoreCard">
+            <h2>WINS</h2>
+            <div id="wins" class="number">0</div>
+        </div>
+
+        <div class="scoreCard">
+            <h2>LOSSES</h2>
+            <div id="losses" class="number">0</div>
+        </div>
+
+        <div class="scoreCard">
+            <h2>TOTAL MATCH</h2>
+            <div id="total" class="number">0</div>
+        </div>
+
+    </div>
+
+
+    <div class="btnGroup">
+        <button class="btn" onclick="addWin()">+ Win</button>
+        <button class="btn" onclick="addLoss()">+ Loss</button>
+        <button class="btn" onclick="resetScore()">Reset</button>
+    </div>
+
+</section>
+
+<footer>© ATL E-SPORTS</footer>
+
+
+<script>
+let wins = localStorage.getItem("wins") || 0;
+let losses = localStorage.getItem("losses") || 0;
+
+wins = parseInt(wins);
+losses = parseInt(losses);
+
+update();
+
+function update(){
+    document.getElementById("wins").innerText = wins;
+    document.getElementById("losses").innerText = losses;
+    document.getElementById("total").innerText = wins + losses;
+
+    localStorage.setItem("wins", wins);
+    localStorage.setItem("losses", losses);
+}
+
+function addWin(){
+    wins++;
+    update();
+}
+
+function addLoss(){
+    losses++;
+    update();
+}
+
+function resetScore(){
+    if(confirm("Reset scoreboard?")){
+        wins = 0;
+        losses = 0;
+        update();
+    }
+}
+</script>
+
+</body>
+</html>
